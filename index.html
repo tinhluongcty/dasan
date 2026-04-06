@@ -206,7 +206,14 @@
         <thead>
             <tr class="section-head"><th colspan="12">1. THÔNG TIN LƯƠNG</th></tr>
             <tr class="col-gray">
-                <th>Lương CB</th><th>Trợ cấp đặc biệt</th><th>Trợ cấp xăng xe</th><th>TC sinh hoạt</th><th>TC điện thoại</th><th>Chuyên cần</th><th class="col-sum">Tổng lương</th>
+                <th>Lương CB</th>
+<th>Trợ cấp đặc biệt</th>
+<th>Trợ cấp xăng xe</th>
+<th>TC sinh hoạt</th>
+<th>TC điện thoại</th>
+<th>Chuyên cần</th>
+<th>Thâm niên</th>
+<th class="col-sum">Tổng lương</th>
             </tr>
         </thead>
         <tbody>
@@ -258,7 +265,13 @@
       <span class="res-val" id="r_pcdt"></span>
     </div>
   </td>
-
+<td>
+<div class="m-lbl">Thâm niên</div>
+<div class="input-wrap">
+<input type="text" class="money save only-num" id="pcthamnien">
+<span class="res-val" id="r_pcthamnien"></span>
+</div>
+</td>
   <td class="col-sum">
     <div class="m-lbl"></div>
     <span id="tong1Full" style="font-weight:bold">0</span>
@@ -397,7 +410,7 @@ function calculateYearTotal() {
 
             // Tính thực nhận Mục 1
             let m1 = 0;
-          ['luongCB','pccv','pckn','pcsk','pctn'].forEach(id => {
+          ['luongCB','pccv','pckn','pcsk','pctn','pcthamnien'].forEach(id => {
     m1 += getNum(id) * tl;
 });
 
@@ -406,7 +419,7 @@ m1 += getNum('pcdt');
 
 
             // Tính thực nhận Mục 3 (Tăng ca)
-            const ltc = getNum('luongCB') + getNum('pccv') + getNum('pckn') + getNum('pctn') + getNum('pcsk');
+            const ltc = getNum('luongCB') + getNum('pccv') + getNum('pckn') + getNum('pctn') + getNum('pcsk') + getNum('pcthamnien');
 
             const g1 = ltc / cc / 8;
             let m3 = (getNum('g150')*1.5 + getNum('g200')*2 + getNum('g210')*2.1 + getNum('g200cn')*2 + getNum('g270')*2.7 + getNum('g300')*3 + getNum('g390')*3.9) * g1;
@@ -416,7 +429,7 @@ m1 += getNum('pcdt');
             let m2 = pnu + getNum('tk') + getNum('trenho') + getNum('phepton') + getNum('dcluong') + getNum('th_da') + getNum('th_khac') + getNum('pc_an') + getNum('pc_hoso');
 
             // Tính Giảm trừ Mục 4
-            const bh = (getNum('luongCB') + getNum('pccv')) * 0.105;
+            const bh = (getNum('luongCB') + getNum('pccv') + getNum('pcthamnien')) * 0.105;
 
             const m4 = bh + getNum('trukhac');
 
@@ -437,7 +450,7 @@ function calculateAll() {
     let tongPCThucTe = 0;
     let tongThucTeMuc1 = 0;
 
-const list1 = ['luongCB','pccv','pckn','pcsk','pctn']; // ❌ BỎ pcdt khỏi chia công
+const list1 = ['luongCB','pccv','pckn','pcsk','pctn','pcthamnien'];
 
 list1.forEach(id => {
     let giaTriGoc = gV(id); 
@@ -468,7 +481,7 @@ if(document.getElementById('r_pcdt'))
     document.getElementById('top_tongPC').innerText = fN(tongPCThucTe); 
     document.getElementById('r_ngaycong').innerText = fN(lcb * tile);
 
-    const luongGocTinhTC = lcb + gV('pccv') + gV('pckn') + gV('pctn') + gV('pcsk');
+    const luongGocTinhTC = lcb + gV('pccv') + gV('pckn') + gV('pctn') + gV('pcsk') + gV('pcthamnien');
 
     document.getElementById('top_luongTC').innerText = fN(luongGocTinhTC);
     const gia1Gio = luongGocTinhTC / chuan / 8;
@@ -485,7 +498,7 @@ if(document.getElementById('r_pcdt'))
     document.getElementById('res_pnu').innerText = fN(pnu);
   let t2 = pnu + gV('tk') + gV('trenho') + gV('phepton') + gV('dcluong') + gV('th_da') + gV('th_khac') + gV('pc_an') + gV('pc_hoso');
 
-const bh = (lcb + gV('pccv')) * 0.105;
+const bh = (lcb + gV('pccv') + gV('pcthamnien')) * 0.105;
 
 const tongGiamTru = bh + gV('trukhac');
 
